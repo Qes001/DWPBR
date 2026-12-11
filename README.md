@@ -145,9 +145,10 @@ shader/                    着色器源码（唯一可编辑的一份）
 editor/BuildDWPBR.cs       批处理打包入口（同步进两个 Unity 工程）
 editor/PreviewDWPBR.cs     bundle 自检 + manifest 对照 + 预览渲染
 manifest.xml               MaterialEditor 参数清单（分组 / 范围 / 默认值）
-参数说明.md                每个着色器的全部参数（默认值 / 范围 / 中文名），从 manifest 与 shader 生成
+参数说明.md                每个着色器的全部参数（默认值 / 范围 / 中文名），由 tools/genparams.ps1 生成
 build.ps1                  同步 + 打包 bundle + 生成 zipmod（KK/KKS）
 tools/sync.ps1             只做源码同步
+tools/genparams.ps1        重新生成参数说明.md（改完默认值跑一次）
 tools/preview.ps1          跑 PreviewDWPBR 并打印结果
 UnityProject/              Unity 5.6.2f1 工程 → abdata/chara/dwpbr.unity3d
 UnityProjectKKS/           Unity 2019.4.9f1 工程 → abdata_kks/chara/dwpbr.unity3d
