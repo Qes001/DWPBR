@@ -1,0 +1,30 @@
+# Unity 工程生成物
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Build/
+UnityProject/obj/
+UnityProjectKKS/Library/
+UnityProjectKKS/Temp/
+UnityProjectKKS/Build/
+UnityProjectKKS/obj/
+
+# 打包/构建产物（zipmod 走 GitHub Release，不入库）
+/out/
+/abdata/
+/abdata_kks/
+*.unity3d
+
+# 开发期一次性脚本 / 第三方参考文件（不入库）
+/_ref/
+/tools/_*.ps1
+/tools/scaffold.ps1
+/tools/addsky.ps1
+/tools/addsky2.ps1
+
+# 日志
+*.log
+
+# 系统垃圾
+Thumbs.db
+.DS_Store
+desktop.ini
