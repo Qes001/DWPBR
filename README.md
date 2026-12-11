@@ -65,6 +65,9 @@ powershell -ExecutionPolicy Bypass -File .\tools\preview.ps1 `
 | 5 渲染 | 描边颜色/宽度、剔除模式、写深度 |
 | 6 专用 | 头发各向异性 / 眼睛视差 / 金属拉丝 / 玻璃宝石折射 / 丝袜厚度 |
 
+逐个参数的默认值、范围、中文名见 **[参数说明.md](参数说明.md)**（9 个着色器 × 全部分组，
+和 manifest 一致；那里也写了哪些值被 KK 室内光照校正过）。
+
 ## 面板值 ≠ 默认值（发白先看这里）
 
 ME 面板显示的是**材质上的当前值**，不是 manifest 里的 `DefaultValue`：
@@ -142,6 +145,7 @@ shader/                    着色器源码（唯一可编辑的一份）
 editor/BuildDWPBR.cs       批处理打包入口（同步进两个 Unity 工程）
 editor/PreviewDWPBR.cs     bundle 自检 + manifest 对照 + 预览渲染
 manifest.xml               MaterialEditor 参数清单（分组 / 范围 / 默认值）
+参数说明.md                每个着色器的全部参数（默认值 / 范围 / 中文名），从 manifest 与 shader 生成
 build.ps1                  同步 + 打包 bundle + 生成 zipmod（KK/KKS）
 tools/sync.ps1             只做源码同步
 tools/preview.ps1          跑 PreviewDWPBR 并打印结果
