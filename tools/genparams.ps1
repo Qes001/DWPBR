@@ -9,6 +9,8 @@ $utf8 = New-Object System.Text.UTF8Encoding($false)
 [xml]$mf = [IO.File]::ReadAllText((Join-Path $root 'manifest.xml'), [Text.Encoding]::UTF8)
 
 $intro = @{
+    'DWPBRSkin'         = '皮肤（身体 / 脸 / 手足）。移植自 KKShadersPlus 的 `SkinPlus` 并按本套装规则改名编译；保留 KK 原生乳首 / 贴花 / 液体槽位，PBR 部分沿用衣服着色器（DWPBRCommon / DWPBRClothesBody）的整套公式与默认参数。'
+    'DWPBRSkinTess'     = '皮肤（曲面细分版）。移植自 KKShadersPlus 的 `SkinPlusTess`，在皮肤基础上做曲面细分与位移，PBR 部分同样与衣服着色器对齐。需要 d3d11（SM5），老设备请用 `DWPBRSkin`。'
     'DWPBRClothes'      = '衣服、裙子、鞋、包（不透明）。布料丝光 + 法线 + 金属/光滑贴图 + AO/自发光 + 可选描边。'
     'DWPBRClothesAlpha' = '蕾丝、薄纱、丝质罩衫。和 `DWPBRClothes` 同一套光照，只差渲染状态：透明队列 3300、Alpha 混合、默认写深度。'
     'DWPBRHair'         = '头发、眉毛、睫毛。各向异性 GGX（沿发流拉长）、主/次双层高光、根→梢渐变、双面。'

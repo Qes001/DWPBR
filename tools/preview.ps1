@@ -1,6 +1,9 @@
-param([string]$Unity = 'E:\Unity\5.6.2f1\Editor\Unity.exe', [string]$Project = 'E:\Dowond\013\UnityProject')
+param([string]$Unity = 'E:\Unity\5.6.2f1\Editor\Unity.exe', [string]$Project)
 
-$log = 'E:\Dowond\013\unity-preview.log'
+$root = Split-Path -Parent $PSScriptRoot
+if (-not $Project) { $Project = Join-Path $root 'UnityProject' }
+
+$log = Join-Path $root 'unity-preview.log'
 if (Test-Path -LiteralPath $log) { Remove-Item -LiteralPath $log -Force }
 
 $p = Start-Process -FilePath $Unity -PassThru -Wait -ArgumentList @(
@@ -16,4 +19,4 @@ if (Test-Path -LiteralPath $log) {
     Write-Output '--- 末尾 ---'
     $lines | Select-Object -Last 30
 }
-Get-ChildItem -LiteralPath 'E:\Dowond\013\preview' | Select-Object Name, LastWriteTime | Format-Table -AutoSize
+Get-ChildItem -LiteralPath (Join-Path $root 'preview') | Select-Object Name, LastWriteTime | Format-Table -AutoSize

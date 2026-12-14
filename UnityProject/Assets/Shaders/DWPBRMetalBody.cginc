@@ -12,6 +12,9 @@
 
 #include "DWPBRCommon.cginc"
 
+sampler2D _MetallicGlossMap;
+sampler2D _EmissionMap;
+
 half _BrushedStrength;
 half4 _ReflectionTint;
 

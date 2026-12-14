@@ -7,6 +7,11 @@
 
 #include "DWPBRCommon.cginc"
 
+// 这几个贴图只有布料/饰品会用到，声明在本文件里（省下公共库的 sampler 槽位）
+sampler2D _AlphaMask;
+sampler2D _MetallicGlossMap;
+sampler2D _EmissionMap;
+
 // 把主贴图 / 参数摊成一份表面数据
 void dwClothesSurface(dwV2F i, out dwSurface s, out half alpha, out half3 emis)
 {

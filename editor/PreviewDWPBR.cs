@@ -7,7 +7,7 @@ using UnityEngine;
 
 /// <summary>
 /// DWPBR 自检 + 预览渲染：
-///   1. 从已打包的 bundle 里把 9 个着色器加载起来（验证 bundle 真的能用）；
+///   1. 从已打包的 bundle 里把全部着色器加载起来（验证 bundle 真的能用）；
 ///   2. 逐个和 manifest.xml 对照，检查面板里写的每个属性在着色器里都存在（防手滑）；
 ///   3. 每个着色器渲一张 384×384 的球/柱预览图到 preview/。
 ///
@@ -22,7 +22,7 @@ public static class PreviewDWPBR
 
     static readonly string[] Expected =
     {
-        "DWPBRClothes", "DWPBRClothesAlpha", "DWPBRHair", "DWPBREye",
+        "DWPBRSkin", "DWPBRSkinTess", "DWPBRClothes", "DWPBRClothesAlpha", "DWPBRHair", "DWPBREye",
         "DWPBRAccessory", "DWPBRMetal", "DWPBRGlass", "DWPBRGem", "DWPBRStockings",
     };
 
@@ -163,8 +163,10 @@ public static class PreviewDWPBR
         // 玻璃/宝石的贴图是当染色用的，预览里留白才能看清折射到的背景
         bool refractive = shader.name.Contains("Glass") || shader.name.Contains("Gem");
         if (!refractive) m.SetTexture("_MainTex", albedo);
-        m.SetTexture("_BumpMap", bump);
-        m.SetFloat("_BumpScale", 1.0f);
+        if (m.HasProperty("_BumpMap")) { m.SetTexture("_BumpMap", bump); m.SetFloat("_BumpScale", 1.0f); }
+        // 皮肤用的是 KK 原名槽位：NormalMap / NormalMapDetail
+        if (m.HasProperty("_NormalMap")) { m.SetTexture("_NormalMap", bump); m.SetFloat("_NormalMapScale", 1.0f); }
+        if (m.HasProperty("_NormalMapDetail")) { m.SetTexture("_NormalMapDetail", bump); m.SetFloat("_DetailNormalMapScale", 0.4f); }
         if (m.HasProperty("_MatCap")) m.SetTexture("_MatCap", matcap);
         if (m.HasProperty("_MatCapStrength")) m.SetFloat("_MatCapStrength", 0.3f);
         if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", 0.6f);
@@ -187,6 +189,23 @@ public static class PreviewDWPBR
         {
             if (m.HasProperty("_AbsorptionDensity")) m.SetFloat("_AbsorptionDensity", 1.2f);
             if (m.HasProperty("_AbsorptionColor")) m.SetColor("_AbsorptionColor", new Color(0.95f, 0.35f, 0.45f, 1f));
+        }
+        // 皮肤：给个肤色并打开次表面/透射，不然预览和衣服看不出区别
+        if (shader.name.Contains("Skin"))
+        {
+            if (m.HasProperty("_Color")) m.SetColor("_Color", new Color(0.98f, 0.82f, 0.76f, 1f));
+            if (m.HasProperty("_SSSStrength")) m.SetFloat("_SSSStrength", 0.6f);
+            if (m.HasProperty("_TranslucencyStrength")) m.SetFloat("_TranslucencyStrength", 1.0f);
+            if (m.HasProperty("_RimStrength")) m.SetFloat("_RimStrength", 0.3f);
+            // 贴花通路走一遍（贴花图 = 主贴图、颜色白，视觉上不变，但能验证代码没写错）
+            if (m.HasProperty("_overtex1")) { m.SetTexture("_overtex1", albedo); m.SetFloat("_tex1mask", 1.0f); }
+        }
+        // 细分版：MatCap 的同心环当高度图，位移一眼能看出来（主贴图对比度太低）
+        if (shader.name.Contains("SkinTess"))
+        {
+            if (m.HasProperty("_DisplaceTex")) m.SetTexture("_DisplaceTex", matcap);
+            if (m.HasProperty("_DisplaceMultiplier")) m.SetFloat("_DisplaceMultiplier", 0.05f);
+            if (m.HasProperty("_DisplaceNormalMultiplier")) m.SetFloat("_DisplaceNormalMultiplier", 2.0f);
         }
         if (m.HasProperty("_LineWidth")) m.SetFloat("_LineWidth", 0f);
         return m;

@@ -16,6 +16,8 @@ UnityProjectKKS/obj/
 
 # 开发期一次性脚本 / 第三方参考文件（不入库）
 /_ref/
+/_tools/
+probe.txt
 /tools/_*.ps1
 /tools/scaffold.ps1
 /tools/addsky.ps1

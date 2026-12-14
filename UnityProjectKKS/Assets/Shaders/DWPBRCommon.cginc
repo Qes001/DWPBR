@@ -23,15 +23,17 @@
 #define DWPBR_EPS    1e-5
 
 // ---------------------------------------------------------------- 贴图
+// 注意：d3d9 的 ps_3_0 只有 16 个 sampler 槽位，所以这里只声明「公共函数真的会采样」的那几个；
+// _AlphaMask / _MetallicGlossMap / _EmissionMap 由各材质类型的 *Body.cginc 自己声明，
+// 皮肤（贴图槽最多的一个）则用 DWPBR_NO_BUMPMAP 跳过 _BumpMap，把槽位全留给 KK 的原版皮肤贴图。
 sampler2D _MainTex;          float4 _MainTex_ST;
-sampler2D _BumpMap;
-sampler2D _AlphaMask;
-sampler2D _MetallicGlossMap;
 sampler2D _OcclusionMap;
-sampler2D _EmissionMap;
 sampler2D _MatCap;
-sampler2D _DetailTex;
 samplerCUBE _EnvCube;
+
+#ifndef DWPBR_NO_BUMPMAP
+sampler2D _BumpMap;
+#endif
 
 // ---------------------------------------------------------------- 标量 / 颜色
 half4 _Color;
@@ -134,6 +136,7 @@ half3 dwAlbedo(dwV2F i, half4 tint)
 }
 
 // 切线空间法线 → 世界空间法线
+#ifndef DWPBR_NO_BUMPMAP
 half3 dwNormal(dwV2F i)
 {
     half3 n = UnpackNormal(tex2D(_BumpMap, i.uv.zw));
@@ -142,6 +145,7 @@ half3 dwNormal(dwV2F i)
     n = normalize(n);
     return normalize(i.wT * n.x + i.wB * n.y + i.wN * n.z);
 }
+#endif
 
 // 贴图里的 AO（没用遮罩时返回 1）
 half dwOcclusion(dwV2F i)

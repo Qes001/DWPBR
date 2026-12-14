@@ -10,6 +10,8 @@
 
 #include "DWPBRCommon.cginc"
 
+sampler2D _EmissionMap;
+
 half _Aniso;
 half _HairShift;
 half _SecondSpec;

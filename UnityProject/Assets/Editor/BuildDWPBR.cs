@@ -16,6 +16,8 @@ public static class BuildDWPBR
 {
     static readonly string[] ShaderPaths =
     {
+        "Assets/Shaders/DWPBRSkin.shader",
+        "Assets/Shaders/DWPBRSkinTess.shader",
         "Assets/Shaders/DWPBRClothes.shader",
         "Assets/Shaders/DWPBRClothesAlpha.shader",
         "Assets/Shaders/DWPBRHair.shader",

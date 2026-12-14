@@ -81,6 +81,10 @@ function Pack-Zipmod {
     New-Item -ItemType Directory -Path (Join-Path $Stage "abdata\chara") -Force | Out-Null
     Copy-Item -LiteralPath $Manifest -Destination (Join-Path $Stage "manifest.xml") -Force
     Copy-Item -LiteralPath $BundleFile -Destination (Join-Path $Stage "abdata\chara\dwpbr.unity3d") -Force
+    $kkpLicense = Join-Path $root "shader\KKShadersPlus-LICENSE.txt"
+    if (Test-Path -LiteralPath $kkpLicense) {
+        Copy-Item -LiteralPath $kkpLicense -Destination (Join-Path $Stage "KKShadersPlus-LICENSE.txt") -Force
+    }
 
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     Add-Type -AssemblyName System.IO.Compression

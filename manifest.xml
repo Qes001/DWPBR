@@ -4,9 +4,246 @@
 	<name>KK_DWPBR</name>
 	<version>1.0.0</version>
 	<author>Dowond</author>
-	<description>DWPBR：给 Koikatsu / Koikatsu Sunshine 用的 PBR 着色器套装。衣服、头发、眼睛、饰品、金属、玻璃、宝石、丝袜各一套，全部基于 GGX 的物理光照，支持法线贴图、各向异性头发高光、厚度吸收丝袜、折射玻璃与色散宝石。不需要额外插件，安装后在 MaterialEditor 的着色器下拉里找 DWPBR 开头的那一组。</description>
+	<description>DWPBR：给 Koikatsu / Koikatsu Sunshine 用的 PBR 着色器套装。皮肤、衣服、头发、眼睛、饰品、金属、玻璃、宝石、丝袜各一套，全部基于 GGX 的物理光照，支持法线贴图、皮肤次表面与背光透射、各向异性头发高光、厚度吸收丝袜、折射玻璃与色散宝石。不需要额外插件，安装后在 MaterialEditor 的着色器下拉里找 DWPBR 开头的那一组。</description>
 
 	<MaterialEditor>
+		<!-- ==================== 皮肤 ==================== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<Shader Name="DWPBRSkin" AssetBundle="chara/dwpbr.unity3d">
+			<Property Name="MainTex" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="1 主贴图" />
+			<Property Name="overcolor1" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overtex1" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overcolor2" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overtex2" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overcolor3" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overtex3" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="NormalMap" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="3 法线" />
+			<Property Name="NormalMapDetail" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="3 法线" />
+			<Property Name="DetailMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="LineMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="1 主贴图" />
+			<Property Name="AlphaMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="EmissionMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="6 自发光 / 环境光" />
+			<Property Name="EmissionColor" Type="Color" Category="6 自发光 / 环境光" />
+			<Property Name="EmissionIntensity" Type="Float" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="ShadowColor" Type="Color" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="SpecularColor" Type="Color" Category="5 高光 / 边缘光" />
+			<Property Name="DetailNormalMapScale" Type="Float" Range="0,1" Category="3 法线" />
+			<Property Name="NormalMapScale" Type="Float" Category="3 法线" />
+			<Property Name="SpeclarHeight" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="SpecularPower" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="SpecularPowerNail" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="ShadowExtend" Type="Float" Range="0,1" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="rimpower" Type="Float" Range="0,1" DefaultValue="0.5" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="rimV" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="nipsize" Type="Float" Range="0,1" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="alpha_a" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="alpha_b" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="linetexon" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="notusetexspecular" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="nip" Type="Float" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidmask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="Texture2" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="Texture3" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="LiquidTiling" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidftop" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidfbot" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidbtop" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidbbot" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidface" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="nip_specular" Type="Float" Range="0,1" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="tex1mask" Type="Float" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="NormalMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="3 法线" />
+			<Property Name="Cutoff" Type="Float" Range="0,1" DefaultValue="0.3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="CustomAmbient" Type="Color" Category="6 自发光 / 环境光" />
+			<Property Name="UseRampForLights" Type="Float" Category="1 主贴图" />
+			<Property Name="UseRampForSpecular" Type="Float" Category="1 主贴图" />
+			<Property Name="UseRampForShadows" Type="Float" Category="1 主贴图" />
+			<Property Name="UseLightColorSpecular" Type="Float" Category="1 主贴图" />
+			<Property Name="UseDetailRAsSpecularMap" Type="Float" Category="1 主贴图" />
+			<Property Name="LineWidthS" Type="Float" Category="9 描边" />
+			<Property Name="OutlineOn" Type="Float" DefaultValue="0" Category="9 描边" />
+			<Property Name="OutlineColor" Type="Color" Category="9 描边" />
+			<Property Name="UseKKPRim" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimColor" Type="Color" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimSoft" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimIntensity" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimAsDiffuse" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimRotateX" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimRotateY" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="Alpha" Type="Float" Range="0,1" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="AmbientBoost" Type="Float" Range="0,3" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Brightness" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="BumpScale" Type="Float" Range="0,3" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="DiffuseIntensity" Type="Float" Range="0,2" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="EnvIntensity" Type="Float" Range="0,4" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="EnvSkyStrength" Type="Float" Range="0,3" DefaultValue="0.3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="EnvWeight" Type="Float" Range="0,1" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Metallic" Type="Float" Range="0,1" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Reflectivity" Type="Float" Range="0,0.2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimColor" Type="Color" DefaultValue="0.6,0.7,1,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimPower" Type="Float" Range="0.5,8" DefaultValue="4" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimStrength" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Smoothness" Type="Float" Range="0,1" DefaultValue="0.85" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SpecBoost" Type="Float" Range="0,4" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SpecIntensity" Type="Float" Range="0,3" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SheenColor" Type="Color" DefaultValue="0.55,0.56,0.62,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SheenStrength" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SheenPower" Type="Float" Range="0.5,8" DefaultValue="3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SSSColor" Type="Color" DefaultValue="1.0,0.45,0.38,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SSSStrength" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Wrap" Type="Float" Range="0,1" DefaultValue="0.5" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyColor" Type="Color" DefaultValue="1.0,0.5,0.42,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyStrength" Type="Float" Range="0,4" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyPower" Type="Float" Range="1,16" DefaultValue="3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyDistortion" Type="Float" Range="0,1" DefaultValue="0.2" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="0.05" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="1st_ShadeColor_Feather" Type="Float" Range="0,1" DefaultValue="0.04" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="1st_ShadeColor_Step" Type="Float" Range="0,1" DefaultValue="0.5" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="2nd_ShadeColor_Feather" Type="Float" Range="0,1" DefaultValue="0.1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="2nd_ShadeColor_Step" Type="Float" Range="0,1" DefaultValue="0.8" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight_FeatherOff" Type="Float" Range="0,1" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight_InsideMask" Type="Float" Range="0,1" DefaultValue="0.0001" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight_Power" Type="Float" Range="0,8" DefaultValue="0.1" Category="10 DWPBR 皮肤 PBR" />
+		</Shader>
+
+
+
+		<!-- ==================== 皮肤（曲面细分）==================== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+		<Shader Name="DWPBRSkinTess" AssetBundle="chara/dwpbr.unity3d">
+			<Property Name="MainTex" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="1 主贴图" />
+			<Property Name="overcolor1" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overtex1" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overcolor2" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overtex2" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overcolor3" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="overtex3" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="NormalMap" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="3 法线" />
+			<Property Name="NormalMapDetail" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="3 法线" />
+			<Property Name="DetailMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="LineMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="1 主贴图" />
+			<Property Name="AlphaMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="EmissionMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="6 自发光 / 环境光" />
+			<Property Name="EmissionColor" Type="Color" Category="6 自发光 / 环境光" />
+			<Property Name="EmissionIntensity" Type="Float" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="ShadowColor" Type="Color" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="SpecularColor" Type="Color" Category="5 高光 / 边缘光" />
+			<Property Name="DetailNormalMapScale" Type="Float" Range="0,1" Category="3 法线" />
+			<Property Name="NormalMapScale" Type="Float" Category="3 法线" />
+			<Property Name="SpeclarHeight" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="SpecularPower" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="SpecularPowerNail" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="ShadowExtend" Type="Float" Range="0,1" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="rimpower" Type="Float" Range="0,1" DefaultValue="0.5" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="rimV" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="nipsize" Type="Float" Range="0,1" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="alpha_a" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="alpha_b" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="linetexon" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="notusetexspecular" Type="Float" Category="4 阴影 / 遮罩 / 透明" />
+			<Property Name="nip" Type="Float" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidmask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="Texture2" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="Texture3" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="LiquidTiling" Type="Color" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidftop" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidfbot" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidbtop" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidbbot" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="liquidface" Type="Float" Range="0,2" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="nip_specular" Type="Float" Range="0,1" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="tex1mask" Type="Float" Category="7 乳首 / 贴花 / 液体" />
+			<Property Name="NormalMask" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="3 法线" />
+			<Property Name="Cutoff" Type="Float" Range="0,1" DefaultValue="0.3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="CustomAmbient" Type="Color" Category="6 自发光 / 环境光" />
+			<Property Name="UseRampForLights" Type="Float" Category="1 主贴图" />
+			<Property Name="UseRampForSpecular" Type="Float" Category="1 主贴图" />
+			<Property Name="UseRampForShadows" Type="Float" Category="1 主贴图" />
+			<Property Name="UseLightColorSpecular" Type="Float" Category="1 主贴图" />
+			<Property Name="UseDetailRAsSpecularMap" Type="Float" Category="1 主贴图" />
+			<Property Name="LineWidthS" Type="Float" Category="9 描边" />
+			<Property Name="OutlineOn" Type="Float" DefaultValue="0" Category="9 描边" />
+			<Property Name="OutlineColor" Type="Color" Category="9 描边" />
+			<Property Name="UseKKPRim" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimColor" Type="Color" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimSoft" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimIntensity" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimAsDiffuse" Type="Float" Range="0,1" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimRotateX" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="KKPRimRotateY" Type="Float" Category="5 高光 / 边缘光" />
+			<Property Name="Alpha" Type="Float" Range="0,1" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="AmbientBoost" Type="Float" Range="0,3" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Brightness" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="BumpScale" Type="Float" Range="0,3" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="DiffuseIntensity" Type="Float" Range="0,2" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="EnvIntensity" Type="Float" Range="0,4" DefaultValue="1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="EnvSkyStrength" Type="Float" Range="0,3" DefaultValue="0.3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="EnvWeight" Type="Float" Range="0,1" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Metallic" Type="Float" Range="0,1" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Reflectivity" Type="Float" Range="0,0.2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimColor" Type="Color" DefaultValue="0.6,0.7,1,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimPower" Type="Float" Range="0.5,8" DefaultValue="4" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimStrength" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Smoothness" Type="Float" Range="0,1" DefaultValue="0.85" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SpecBoost" Type="Float" Range="0,4" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SpecIntensity" Type="Float" Range="0,3" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SheenColor" Type="Color" DefaultValue="0.55,0.56,0.62,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SheenStrength" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SheenPower" Type="Float" Range="0.5,8" DefaultValue="3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SSSColor" Type="Color" DefaultValue="1.0,0.45,0.38,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="SSSStrength" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="Wrap" Type="Float" Range="0,1" DefaultValue="0.5" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyColor" Type="Color" DefaultValue="1.0,0.5,0.42,1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyStrength" Type="Float" Range="0,4" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyPower" Type="Float" Range="1,16" DefaultValue="3" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TranslucencyDistortion" Type="Float" Range="0,1" DefaultValue="0.2" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="0.05" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="1st_ShadeColor_Feather" Type="Float" Range="0,1" DefaultValue="0.04" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="1st_ShadeColor_Step" Type="Float" Range="0,1" DefaultValue="0.5" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="2nd_ShadeColor_Feather" Type="Float" Range="0,1" DefaultValue="0.1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="2nd_ShadeColor_Step" Type="Float" Range="0,1" DefaultValue="0.8" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight" Type="Float" Range="0,2" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight_FeatherOff" Type="Float" Range="0,1" DefaultValue="0" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight_InsideMask" Type="Float" Range="0,1" DefaultValue="0.0001" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="RimLight_Power" Type="Float" Range="0,8" DefaultValue="0.1" Category="10 DWPBR 皮肤 PBR" />
+			<Property Name="TessTex" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="8 曲面细分" />
+			<Property Name="TessMax" Type="Float" Range="1,25" Category="8 曲面细分" />
+			<Property Name="TessMin" Type="Float" Range="1,25" Category="8 曲面细分" />
+			<Property Name="TessBias" Type="Float" Range="1,100" Category="8 曲面细分" />
+			<Property Name="TessSmooth" Type="Float" Range="0,1" Category="8 曲面细分" />
+			<Property Name="Tolerance" Type="Float" Range="0.0,0.05" Category="8 曲面细分" />
+			<Property Name="DisplaceTex" Type="Texture" FilterMode="2" WrapMode="0" AnisoLevel="4" Category="8 曲面细分" />
+			<Property Name="DisplaceMultiplier" Type="Float" Category="8 曲面细分" />
+			<Property Name="DisplaceNormalMultiplier" Type="Float" Category="8 曲面细分" />
+			<Property Name="DisplaceFull" Type="Float" Range="-1,1" Category="8 曲面细分" />
+			<Property Name="Clock" Type="Color" Category="8 曲面细分" />
+		</Shader>
+
 		<!-- ==================== 衣服 ==================== -->
 		<Shader Name="DWPBRClothes" AssetBundle="chara/dwpbr.unity3d">
 			<Property Name="MainTex" Type="Texture" Category="1 贴图" />
@@ -55,8 +292,6 @@
 
 			<Property Name="LineColor" Type="Color" DefaultValue="0.02,0.02,0.03,1" Category="5 渲染" />
 			<Property Name="LineWidth" Type="Float" Range="0,0.05" DefaultValue="0" Category="5 渲染" />
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="2" Category="5 渲染" />
-			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 半透明衣服 ==================== -->
@@ -107,8 +342,6 @@
 
 			<Property Name="LineColor" Type="Color" DefaultValue="0.02,0.02,0.03,1" Category="5 渲染" />
 			<Property Name="LineWidth" Type="Float" Range="0,0.05" DefaultValue="0" Category="5 渲染" />
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="2" Category="5 渲染" />
-			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 头发 ==================== -->
@@ -158,8 +391,6 @@
 
 			<Property Name="LineColor" Type="Color" DefaultValue="0.02,0.02,0.03,1" Category="5 渲染" />
 			<Property Name="LineWidth" Type="Float" Range="0,0.05" DefaultValue="0" Category="5 渲染" />
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="0" Category="5 渲染" />
-			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 眼睛 ==================== -->
@@ -205,8 +436,6 @@
 
 			<Property Name="LineColor" Type="Color" DefaultValue="0.02,0.02,0.03,1" Category="5 渲染" />
 			<Property Name="LineWidth" Type="Float" Range="0,0.05" DefaultValue="0" Category="5 渲染" />
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="0" Category="5 渲染" />
-			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 饰品 ==================== -->
@@ -257,8 +486,6 @@
 
 			<Property Name="LineColor" Type="Color" DefaultValue="0.02,0.02,0.03,1" Category="5 渲染" />
 			<Property Name="LineWidth" Type="Float" Range="0,0.05" DefaultValue="0" Category="5 渲染" />
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="2" Category="5 渲染" />
-			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 金属 ==================== -->
@@ -306,8 +533,6 @@
 
 			<Property Name="LineColor" Type="Color" DefaultValue="0.02,0.02,0.03,1" Category="5 渲染" />
 			<Property Name="LineWidth" Type="Float" Range="0,0.05" DefaultValue="0" Category="5 渲染" />
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="2" Category="5 渲染" />
-			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 玻璃 ==================== -->
@@ -341,7 +566,6 @@
 			<Property Name="MatCapStrength" Type="Float" Range="0,2" DefaultValue="0" Category="4 环境与自发光" />
 			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="1" Category="4 环境与自发光" />
 
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="0" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 宝石 ==================== -->
@@ -377,7 +601,6 @@
 			<Property Name="MatCapStrength" Type="Float" Range="0,2" DefaultValue="0" Category="4 环境与自发光" />
 			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="1" Category="4 环境与自发光" />
 
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="0" Category="5 渲染" />
 		</Shader>
 
 		<!-- ==================== 丝袜 ==================== -->
@@ -427,8 +650,6 @@
 			<Property Name="Brightness" Type="Float" Range="0,3" DefaultValue="0" Category="4 环境与自发光" />
 			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="1" Category="4 环境与自发光" />
 
-			<Property Name="CullMode" Type="Float" Range="0,2" DefaultValue="2" Category="5 渲染" />
-			<Property Name="ZWriteMode" Type="Float" Range="0,1" DefaultValue="1" Category="5 渲染" />
 		</Shader>
 	</MaterialEditor>
 </manifest>
