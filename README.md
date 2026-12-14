@@ -2,12 +2,10 @@
 
 11 个着色器，按材质类型覆盖 KK / KKS 角色身上会用到的部件。装成 zipmod 后在 MaterialEditor 的 Shader 下拉里选 `DWPBR` 那一组即可，不需要 BepInEx 插件。
 
-其中 9 个是本套装手写的 GGX PBR Shader；皮肤两个移植自开源项目 **KKShadersPlus**（`xukmi/SkinPlus`、`SkinPlusTess`），改名后按本套装规则自行编译，保留 KK 原生的乳首 / 贴花 / 液体槽位。上游 MIT 许可证见 [`shader/KKShadersPlus-LICENSE.txt`](shader/KKShadersPlus-LICENSE.txt)。
-
 | 着色器 | 用在 | 特点 |
 |---|---|---|
-| `DWPBRSkin` | 身体、脸、手足 | 移植 SkinPlus，保留 `_nip` / `overtex1~3` / `liquid*`；叠 DWPBR PBR 层 |
-| `DWPBRSkinTess` | 同上，需要几何细节 | 移植 SkinPlusTess，曲面细分 + 高度位移 + 位移法线；需 d3d11 |
+| `DWPBRSkin` | 身体、脸、手足 | 保留 KK 原生乳首 / 贴花 / 液体槽位 |
+| `DWPBRSkinTess` | 同上，需要几何细节 | 曲面细分 + 高度位移 + 位移法线；需 d3d11 |
 | `DWPBRClothes` | 衣服、裙子、鞋、包 | 布料丝光 + 法线 + 金属/光滑贴图 + AO / 自发光 + 可选描边 |
 | `DWPBRClothesAlpha` | 蕾丝、薄纱、罩衫 | 同上，透明队列 + Alpha 混合 + 可关深度写入 |
 | `DWPBRHair` | 头发、眉毛、睫毛 | 各向异性 GGX + 双层高光 + 根梢渐变 |
@@ -26,29 +24,6 @@
 ```
 
 两个包**不要装进同一个游戏**：bundle 的 Unity 版本必须和游戏一致。装完重启，MaterialEditor → 材质 → Shader 下拉找 `DWPBR`。
-
-## 皮肤实现与参数
-
-KK 的乳首是独立贴花材质（资源包 `CharaMt_nip_00`，贴图 `cw_t_nip_00x`，参数 `_nip_specular` / `_nipsize`），不在身体材质上。所以皮肤 Shader 必须原生支持这套槽位：
-
-| 材质 | 用哪个着色器 |
-|---|---|
-| 身体 / 脸 / 手足 | `DWPBRSkin` 或 `DWPBRSkinTess` |
-| 乳首 / 纹身 / 疤痕等贴花 | 保持游戏原来的贴花材质，不要切到 DWPBR 皮肤 |
-
-`shader/KKP*.cginc` 是移植过来的 KK 原生皮肤核心代码，`shader/DWPBRSkinPBR.cginc` 是叠在上面的 DWPBR PBR 层。manifest 中皮肤 PBR 组（`10 DWPBR 皮肤 PBR`）共 38 项，和其余 9 个 Shader 的命名一致：
-
-- 基础：`Alpha` / `Cutoff` / `Brightness` / `DiffuseIntensity` / `AmbientBoost` / `BumpScale` / `EmissionIntensity`
-- 环境：`EnvIntensity` / `EnvSkyStrength` / `EnvWeight`
-- 高光与阴影：`Metallic` / `Reflectivity` / `Smoothness` / `SpecBoost` / `SpecIntensity` / `ShadowStrength`
-- 表面效果：`SSSColor` / `SSSStrength` / `Wrap`、`Translucency*`、`RimColor` / `RimPower` / `RimStrength`、`SheenColor` / `SheenStrength` / `SheenPower`
-- 两级明暗与边缘光：`1st_ShadeColor_Step/Feather`、`2nd_ShadeColor_Step/Feather`、`RimLight` / `RimLight_FeatherOff` / `RimLight_InsideMask` / `RimLight_Power`
-
-PBR 参数都写了 `DefaultValue`，切换着色器时套用；`overcolor1` 等 KK 原生槽位不带默认值，乳首颜色不会被重置。
-
-当前默认外观按材质预设 `DWPBREye_cf_m_body_20261214_154018.json` 设置：`Alpha=1`、`AmbientBoost=0`、`Brightness=0`、`BumpScale=1`、`Cutoff=0.3`、`DiffuseIntensity=1`、`EmissionIntensity=0`、`EnvIntensity=1`、`EnvSkyStrength=0.3`、`EnvWeight=0`、`Reflectivity=0`、`ShadowStrength=0.05`、`Smoothness=0.85`、`SpecBoost=0`、`SpecIntensity=0`，丝光 / Rim / 血色 / 透射强度默认 0。
-
-暗部处理：`OutlineOn` 默认 0（描边 Pass 保留，可手动开启）；Forward Pass 用 `Cull Back` 避免背面暗边；PBR 漫反射有 0.12 包裹光和 `(1-NdotL)` 暗部补光 0.22，掠射角与阴影侧不再发黑。两级 `ShadeColor_Step/Feather` 控制暗部补光的过渡形状。
 
 每个着色器的全部参数（默认值 / 范围）见 **[参数说明.md](参数说明.md)**，由 `tools/genparams.ps1` 从 manifest 和 ShaderLab 属性生成；改完默认值跑一次生成脚本。
 
