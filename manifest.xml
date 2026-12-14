@@ -361,13 +361,14 @@
 			<Property Name="SpecIntensity" Type="Float" Range="0,3" DefaultValue="1" Category="3 高光" />
 			<Property Name="DiffuseIntensity" Type="Float" Range="0,2" DefaultValue="1" Category="3 高光" />
 			<Property Name="SpecBoost" Type="Float" Range="0,4" DefaultValue="1" Category="3 高光" />
+			<Property Name="SpecReduce" Type="Float" Range="0,1" DefaultValue="0" Category="3 高光" />
 
 			<Property Name="Aniso" Type="Float" Range="0,1" DefaultValue="0.85" Category="6 头发（各向异性）" />
 			<Property Name="HairShift" Type="Float" Range="-1,1" DefaultValue="0.06" Category="6 头发（各向异性）" />
 			<Property Name="SecondSpec" Type="Float" Range="0,2" DefaultValue="0.45" Category="6 头发（各向异性）" />
 			<Property Name="SecondShift" Type="Float" Range="-1,1" DefaultValue="-0.16" Category="6 头发（各向异性）" />
 			<Property Name="GradientColor" Type="Color" DefaultValue="0.62,0.6,0.66,1" Category="6 头发（各向异性）" />
-			<Property Name="GradientPower" Type="Float" Range="0.05,6" DefaultValue="1.4" Category="6 头发（各向异性）" />
+			<Property Name="GradientPower" Type="Float" Range="0,6" DefaultValue="0" Category="6 头发（各向异性）" />
 			<Property Name="GradientFlip" Type="Float" Range="0,1" DefaultValue="0" Category="6 头发（各向异性）" />
 
 			<Property Name="SheenColor" Type="Color" DefaultValue="0.6,0.6,0.68,1" Category="4 环境与自发光" />
@@ -387,7 +388,8 @@
 			<Property Name="AmbientColor" Type="Color" DefaultValue="0.07,0.075,0.1,1" Category="4 环境与自发光" />
 			<Property Name="AmbientBoost" Type="Float" Range="0,3" DefaultValue="0.5" Category="4 环境与自发光" />
 			<Property Name="Brightness" Type="Float" Range="0,2" DefaultValue="0" Category="4 环境与自发光" />
-			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="1" Category="4 环境与自发光" />
+			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="0" Category="4 环境与自发光" />
+			<Property Name="LightReduce" Type="Float" Range="0,1" DefaultValue="0" Category="4 环境与自发光" />
 
 			<Property Name="LineColor" Type="Color" DefaultValue="0.02,0.02,0.03,1" Category="5 渲染" />
 			<Property Name="LineWidth" Type="Float" Range="0,0.05" DefaultValue="0" Category="5 渲染" />
@@ -427,8 +429,8 @@
 			<Property Name="EnvGroundColor" Type="Color" DefaultValue="0.1,0.1,0.12,1" Category="4 环境与自发光" />
 			<Property Name="EnvSkyStrength" Type="Float" Range="0,3" DefaultValue="0.3" Category="4 环境与自发光" />
 			<Property Name="AmbientColor" Type="Color" DefaultValue="0.07,0.075,0.1,1" Category="4 环境与自发光" />
-			<Property Name="AmbientBoost" Type="Float" Range="0,3" DefaultValue="0.5" Category="4 环境与自发光" />
-			<Property Name="Brightness" Type="Float" Range="0,2" DefaultValue="0" Category="4 环境与自发光" />
+			<Property Name="AmbientBoost" Type="Float" Range="0,3" DefaultValue="1" Category="4 环境与自发光" />
+			<Property Name="Brightness" Type="Float" Range="0,2" DefaultValue="0.3" Category="4 环境与自发光" />
 			<Property Name="ShadowStrength" Type="Float" Range="0,1" DefaultValue="1" Category="4 环境与自发光" />
 			<Property Name="EmissionMap" Type="Texture" Category="4 环境与自发光" />
 			<Property Name="EmissionColor" Type="Color" DefaultValue="0,0,0,1" Category="4 环境与自发光" />

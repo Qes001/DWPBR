@@ -41,8 +41,8 @@ Shader "DWPBRGlass"
 
     SubShader
     {
-        // Transparent-100：GrabPass 要先于普通透明物画，抓到的背景才是干净的
-        Tags { "Queue"="Transparent-100" "RenderType"="Transparent" "IgnoreProjector"="True" }
+        // 渲染队列 3400（Transparent+400）
+        Tags { "Queue"="Transparent+400" "RenderType"="Transparent" "IgnoreProjector"="True" }
         LOD 300
 
         GrabPass { "_DWPBRBackground" }
@@ -52,7 +52,7 @@ Shader "DWPBRGlass"
             Name "FORWARD"
             Tags { "LightMode"="ForwardBase" }
             Cull [_CullMode]
-            ZWrite Off
+            ZWrite On
             ZTest LEqual
             Blend Off
 

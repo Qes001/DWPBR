@@ -19,6 +19,8 @@ half _SecondShift;
 half4 _GradientColor;
 half _GradientPower;
 half _GradientFlip;
+half _LightReduce;
+half _SpecReduce;
 
 // 只返回高光项（已经乘过 NdotL）
 half3 dwHairSpec(dwSurface s, half3 T, half3 L, half aniso)
@@ -82,11 +84,16 @@ half4 dwFragHair(dwV2F i) : SV_Target
     s2.F0    = lerp(s.F0, albedo, 0.5);
     spec += dwHairSpec(s2, T2, L, _Aniso * 0.5) * _SecondSpec;
 
-    half3 col = (diff + spec) * lightColor * atten;
+    // 降低光线影响：_LightReduce=1 时把直接光压到 20%，避免浅色头发过曝发白
+    half lightScale = lerp(1.0, 0.2, saturate(_LightReduce));
+    // 降低反光：_SpecReduce=1 时去掉高光与反射
+    half specScale = 1.0 - saturate(_SpecReduce);
+
+    half3 col = (diff + spec * specScale) * lightColor * atten * lightScale;
 
     col += dwAmbientDiffuse(albedo, N, 0.0, 1.0);
-    col += dwEnvSpecular(N, V, s.F0, s.rough, 1.0);
-    col += dwSheen(N, V, L, atten, lightColor);
+    col += dwEnvSpecular(N, V, s.F0, s.rough, 1.0) * lightScale * specScale;
+    col += dwSheen(N, V, L, atten, lightColor) * lightScale * specScale;
     col += dwRim(N, V);
     col += tex2D(_EmissionMap, i.uv.xy).rgb * _EmissionColor.rgb * _EmissionStrength;
     col += albedo * _Brightness;
@@ -118,7 +125,9 @@ half4 dwFragHairAdd(dwV2F i) : SV_Target
     half3 diff = albedo * saturate(dot(N, L)) * _DiffuseIntensity;
     half3 spec = dwHairSpec(s, T1, L, _Aniso) * _SpecIntensity * _SpecBoost;
 
-    return half4((diff + spec) * _LightColor0.rgb * atten, 0.0);
+    half lightScale = lerp(1.0, 0.2, saturate(_LightReduce));
+    half specScale = 1.0 - saturate(_SpecReduce);
+    return half4((diff + spec * specScale) * _LightColor0.rgb * atten * lightScale, 0.0);
 }
 
 // 投影通道在 DWPBRShadowCaster.cginc 里（不依赖 AutoLight）

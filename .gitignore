@@ -30,3 +30,9 @@ probe.txt
 Thumbs.db
 .DS_Store
 desktop.ini
+
+# Unity 自动生成的空文件夹 meta
+/UnityProject/Assets/Shaders/KKLTCore
+/UnityProject/Assets/Shaders/KKLTCore.meta
+/UnityProjectKKS/Assets/Shaders/KKLTCore
+/UnityProjectKKS/Assets/Shaders/KKLTCore.meta

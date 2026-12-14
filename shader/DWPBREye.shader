@@ -41,8 +41,8 @@ Shader "DWPBREye"
         _EnvIntensity ("环境反射强度", Range(0,4)) = 1
 
         _AmbientColor ("环境光底色", Color) = (0.07,0.075,0.1,1)
-        _AmbientBoost ("场景 SH 强度", Range(0,3)) = 0.5
-        _Brightness ("暗部提亮", Range(0,2)) = 0
+        _AmbientBoost ("场景 SH 强度", Range(0,3)) = 1
+        _Brightness ("暗部提亮", Range(0,2)) = 0.3
         _ShadowStrength ("阴影强度", Range(0,1)) = 1
 
         _EmissionMap ("自发光图", 2D) = "white" {}
@@ -57,7 +57,7 @@ Shader "DWPBREye"
 
     SubShader
     {
-        Tags { "Queue"="Geometry" "RenderType"="Opaque" "IgnoreProjector"="True" }
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" "IgnoreProjector"="True" }
         LOD 300
 
         Pass

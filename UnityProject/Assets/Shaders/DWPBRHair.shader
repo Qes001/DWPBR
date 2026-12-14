@@ -21,6 +21,7 @@ Shader "DWPBRHair"
         _SpecIntensity ("高光强度", Range(0,3)) = 1
         _DiffuseIntensity ("漫反射强度", Range(0,2)) = 1
         _SpecBoost ("高光增益", Range(0,4)) = 1
+        _SpecReduce ("降低反光", Range(0,1)) = 0
 
         _Aniso ("各向异性强度", Range(0,1)) = 0.85
         _HairShift ("主高光切线偏移", Range(-1,1)) = 0.06
@@ -28,7 +29,7 @@ Shader "DWPBRHair"
         _SecondShift ("次高光切线偏移", Range(-1,1)) = -0.16
 
         _GradientColor ("发根颜色（乘）", Color) = (0.62,0.6,0.66,1)
-        _GradientPower ("根梢渐变曲线", Range(0.05,6)) = 1.4
+        _GradientPower ("根梢渐变曲线", Range(0,6)) = 0
         _GradientFlip ("渐变方向反转", Range(0,1)) = 0
 
         _SheenColor ("边缘丝光颜色", Color) = (0.6,0.6,0.68,1)
@@ -53,7 +54,8 @@ Shader "DWPBRHair"
         _AmbientColor ("环境光底色", Color) = (0.07,0.075,0.1,1)
         _AmbientBoost ("场景 SH 强度", Range(0,3)) = 0.5
         _Brightness ("暗部提亮", Range(0,2)) = 0
-        _ShadowStrength ("阴影强度", Range(0,1)) = 1
+        _ShadowStrength ("阴影强度", Range(0,1)) = 0
+        _LightReduce ("降低光线影响", Range(0,1)) = 0
 
         _LineColor ("描边颜色", Color) = (0.02,0.02,0.03,1)
         _LineWidth ("描边宽度", Range(0,0.05)) = 0

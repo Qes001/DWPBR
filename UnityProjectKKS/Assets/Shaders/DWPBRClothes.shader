@@ -63,7 +63,8 @@ Shader "DWPBRClothes"
 
     SubShader
     {
-        Tags { "Queue"="Geometry" "RenderType"="Opaque" "IgnoreProjector"="True" }
+        // 渲染队列 2450（AlphaTest）
+        Tags { "Queue"="AlphaTest" "RenderType"="Opaque" "IgnoreProjector"="True" }
         LOD 300
 
         // ---------------- 描边 ----------------
