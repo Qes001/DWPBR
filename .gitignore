@@ -31,6 +31,9 @@ Thumbs.db
 .DS_Store
 desktop.ini
 
+# 汉化插件编译产物
+/KK_DWPBR_CN/out/
+
 # Unity 自动生成的空文件夹 meta
 /UnityProject/Assets/Shaders/KKLTCore
 /UnityProject/Assets/Shaders/KKLTCore.meta
