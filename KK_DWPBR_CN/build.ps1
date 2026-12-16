@@ -46,7 +46,7 @@ if ($LASTEXITCODE -ne 0) { throw "compile failed: $LASTEXITCODE" }
 Write-Host ("built: " + $dll + " (" + (Get-Item $dll).Length + " bytes)")
 
 if ($Deploy) {
-    $dstDir = Join-Path $GameRoot "BepInEx\plugins\MUSE"
+    $dstDir = Join-Path $GameRoot "BepInEx\plugins"
     New-Item -ItemType Directory -Force -Path $dstDir | Out-Null
     Copy-Item -LiteralPath $dll -Destination $dstDir -Force
     Write-Host ("deployed: " + (Join-Path $dstDir $OutName))

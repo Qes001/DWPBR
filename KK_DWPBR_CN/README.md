@@ -27,7 +27,7 @@ KK / KKS 用的 Unity 5.6 着色器编译器**不接受中文标识符**，属�
 
 **安装步骤**：
 
-1. 把 DLL 放进 `BepInEx\plugins\` 下任意子目录（例如 `BepInEx\plugins\MUSE\`）：
+1. 把 DLL 放进 `BepInEx\plugins\` 目录（BepInEx 会自动扫描该目录及其子目录）：
    * KK → `KK_DWPBR_CN.dll`
    * KKS → `KKS_DWPBR_CN.dll`
    * 两个文件来自同一份源码，只是按对应游戏编译，**按游戏挑一个**即可，文件名仅用于区分。
