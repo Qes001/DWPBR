@@ -27,6 +27,17 @@
 
 每个着色器的全部参数（默认值 / 范围）见 **[参数说明.md](参数说明.md)**，由 `tools/genparams.ps1` 从 manifest 和 ShaderLab 属性生成；改完默认值跑一次生成脚本。
 
+### 参数名汉化（可选）
+
+ME 面板默认显示英文属性名。可选的 BepInEx 插件 **`KK_DWPBR_CN`** 会把 DWPBR 的参数行显示成「中文 (English)」，例如 `主贴图 (MainTex)`：
+
+```
+<游戏根目录>/BepInEx/plugins/MUSE/KK_DWPBR_CN.dll   # Koikatsu
+<游戏根目录>/BepInEx/plugins/MUSE/KKS_DWPBR_CN.dll  # Koikatsu Sunshine
+```
+
+前置条件：BepInEx 5 + MaterialEditor。两个 DLL 从同一份源码编译，按游戏选一个即可。源码、构建方式与翻译范围见 [KK_DWPBR_CN/README.md](KK_DWPBR_CN/README.md)；翻译表覆盖全部 169 个参数，只改面板显示文本，不改材质数据。发行版里这两个 DLL 作为单独附件提供。
+
 ## 自检
 
 ```powershell
@@ -85,6 +96,7 @@ manifest.xml               MaterialEditor 参数清单
 参数说明.md                全部参数说明（tools/genparams.ps1 生成）
 build.ps1                  同步 + 打包 bundle + 生成 zipmod
 tools/                     sync.ps1 / genparams.ps1 / preview.ps1
+KK_DWPBR_CN/               参数名汉化插件（源码 + build.ps1，KK / KKS 共用一套）
 UnityProject/              Unity 5.6.2f1 工程
 UnityProjectKKS/           Unity 2019.4.9f1 工程
 preview/                   自检预览图
